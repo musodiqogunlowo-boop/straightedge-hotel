@@ -1,75 +1,38 @@
-"use client";
-import { useState } from "react";
+import type { Metadata } from "next";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { PageIntro } from "@/components/HotelUI";
+import ContactForm from "@/components/ContactForm";
+import { hotel, rooms } from "@/lib/hotel";
 
-export default function ContactPage() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [status, setStatus] = useState("");
+export const metadata: Metadata = { title: "Contact & Inquiries" };
+type Params = Record<string, string | string[] | undefined>;
+const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setStatus("Sending...");
+function inquiryText(params: Params) {
+  if (params.inquiry === "event") return "Hello StraightEdge, I’d like to ask about hosting an event.\n\nPreferred date: \nEvent type: \nExpected guest count: ";
+  if (params.inquiry !== "stay") return "";
+  const arrival = typeof params.arrival === "string" && datePattern.test(params.arrival) ? params.arrival : "";
+  const departure = typeof params.departure === "string" && datePattern.test(params.departure) && (!arrival || params.departure > arrival) ? params.departure : "";
+  const guests = typeof params.guests === "string" && /^[1-9]\d?$/.test(params.guests) ? params.guests : "";
+  const room = rooms.find(({ name }) => name === params.room)?.name ?? "No preference";
+  return `Hello StraightEdge, I’d like to check availability.\n\nCheck-in: ${arrival}\nCheck-out: ${departure}\nGuests: ${guests}\nRoom preference: ${room}`;
+}
 
-    const res = await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, message }),
-    });
-
-    if (res.ok) {
-      setStatus("Message sent successfully!");
-      setName("");
-      setEmail("");
-      setMessage("");
-    } else {
-      setStatus("Failed to send message.");
-    }
-  }
+export default async function ContactPage({ searchParams }: { searchParams: Promise<Params> }) {
+  const params = await searchParams;
+  const initialMessage = inquiryText(params);
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-bold">Contact</h1>
-      <p className="mt-3 text-zinc-700">We’d love to hear from you.</p>
-
-      <div className="mt-6 space-y-2 text-zinc-700">
-        <div>
-          <span className="font-semibold">Email:</span> hotels@straightedgehotel.com
+    <><PageIntro eyebrow="Contact & inquiries" title="Get in touch." description="Ask about a stay, an event, or anything you’d like to know before arriving." />
+      <section className="wrap section form-grid">
+        <div className="contact-details">
+          <h2>Reach the hotel</h2>
+          <a href={`mailto:${hotel.email}`}><Mail size={20} aria-hidden="true" /><span><b>Email</b>{hotel.email}</span></a>
+          <a href={`tel:${hotel.tel}`}><Phone size={20} aria-hidden="true" /><span><b>Call</b>{hotel.phone}</span></a>
+          <address><MapPin size={20} aria-hidden="true" /><span><b>Visit</b>{hotel.address}<br />Ondo State, Nigeria</span></address>
         </div>
-        <div>
-          <span className="font-semibold">Phone:</span> +234 (811) 209-3017
-        </div>
-      </div>
-
-      <form onSubmit={handleSubmit} className="mt-8 grid gap-4">
-        <input
-          className="rounded border px-3 py-2"
-          placeholder="Your name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-        <input
-          className="rounded border px-3 py-2"
-          placeholder="Your email"
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        <textarea
-          className="min-h-32 rounded border px-3 py-2"
-          placeholder="Message"
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-        />
-        <button
-          className="rounded-full bg-orange-600 px-6 py-3 font-semibold text-white hover:bg-orange-700"
-          type="submit"
-        >
-          Send
-        </button>
-      </form>
-
-      {status && <p className="mt-4 text-sm text-zinc-600">{status}</p>}
-    </main>
+        <ContactForm key={initialMessage} initialMessage={initialMessage} />
+      </section>
+    </>
   );
 }

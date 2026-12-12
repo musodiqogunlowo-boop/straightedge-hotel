@@ -1,35 +1,19 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import { KeyRound } from "lucide-react";
+import { PageIntro, Photo, TextLink } from "@/components/HotelUI";
+import { rooms } from "@/lib/hotel";
 
-function RoomCard({
-  title, price, desc, img
-}: { title:string; price:string; desc:string; img:string }) {
-  return (
-    <div className="overflow-hidden rounded-2xl border">
-      <div className="relative aspect-[4/3]">
-        <Image src={img} alt={title} fill style={{objectFit:"cover"}} sizes="(min-width:768px) 33vw, 100vw" />
-      </div>
-      <div className="p-5">
-        <h3 className="text-lg font-semibold">{title}</h3>
-        <p className="mt-1 text-zinc-600">{desc}</p>
-        <div className="mt-3 font-semibold">{price} / night</div>
-      </div>
-    </div>
-  );
-}
+export const metadata: Metadata = { title: "Rooms & Suites" };
 
 export default function RoomsPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12">
-      <h1 className="text-3xl font-bold">Rooms & Suites</h1>
-      <div className="mt-8 grid gap-6 md:grid-cols-3">
-        <RoomCard title="Standard Room" price="$129" desc="Queen bed, blackout curtains, workspace, 43&quot; TV." img="/rooms/standard.jpg" />
-        <RoomCard title="Executive Room" price="$169" desc="King bed, seating area, city view, espresso maker." img="/rooms/executive.jpg" />
-        <RoomCard title="Super Executive Room" price="$229" desc="Separate living area, kitchenette, premium amenities." img="/rooms/suite.jpg" />
-        <RoomCard title="Royal Suite" price="$229" desc="Separate living area, kitchenette, premium amenities." img="/rooms/deluxe.jpg" />
-      </div>
-      <p className="mt-6 text-sm text-zinc-600">
-        Put images in <code>/public/rooms/</code>: standard.jpg, deluxe.jpg, suite.jpg.
-      </p>
-    </main>
+    <><PageIntro eyebrow="Stay with us" title="Rooms & suites" description="Explore room options at StraightEdge. Get in touch for current rates, room details, and availability." />
+      <section className="wrap section room-grid" aria-label="Room types">
+        {rooms.map((room, index) => <article className="feature-card room-card" key={room.name}>
+          {"image" in room ? <Photo src={room.image} alt={`${room.name} image from the hotel website`} /> : <div className="room-placeholder"><KeyRound size={36} strokeWidth={1.1} aria-hidden="true" /><span>Photo not available</span></div>}
+          <div className="card-content"><p className="micro">0{index + 1} / Stay</p><h2>{room.name}</h2><p>{room.description}</p><TextLink href={`/book?room=${encodeURIComponent(room.name)}`}>Ask about this room</TextLink></div>
+        </article>)}
+      </section>
+    </>
   );
 }

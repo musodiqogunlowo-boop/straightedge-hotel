@@ -1,25 +1,25 @@
 import Link from "next/link";
+import { Brand } from "./HotelUI";
+import { hotel } from "@/lib/hotel";
 
 export default function Footer() {
   return (
-    <footer className="border-t bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-10">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row">
-          <div className="flex items-center gap-2">
-            <span className="inline-block h-6 w-6 rounded bg-orange-600" />
-            <span className="font-semibold">StraightEdge Hotel & Suites </span>
-          </div>
-          <div className="flex gap-6 text-sm text-zinc-600">
-            <Link href="/features" className="hover:text-black">Rooms</Link>
-            <Link href="/features#amenities" className="hover:text-black">Amenities</Link>
-            <Link href="/pricing" className="hover:text-black">Pricing</Link>
-            <Link href="/contact" className="hover:text-black">Contact</Link>
-            <Link href="/legal/privacy" className="hover:text-black">Privacy</Link>
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-main">
+          <div><Brand /><p>Your stay in Okeigbo, Ondo State.</p></div>
+          <nav aria-label="Footer">
+            <h2>Explore</h2>
+            <Link href="/rooms">Rooms &amp; suites</Link><Link href="/amenities">Amenities</Link>
+            <Link href="/events">Events</Link><Link href="/about">About</Link>
+          </nav>
+          <div>
+            <h2>Find us</h2>
+            <address>{hotel.address}</address>
+            <a href={`tel:${hotel.tel}`}>{hotel.phone}</a><a href={`mailto:${hotel.email}`}>{hotel.email}</a>
           </div>
         </div>
-        <div className="mt-6 text-xs text-zinc-500">
-          © {new Date().getFullYear()} StraightEdge Hotel & Suites . All rights reserved.
-        </div>
+        <p className="footer-end">© {new Date().getFullYear()} {hotel.name} <Link href="/contact">Get in touch ↗</Link></p>
       </div>
     </footer>
   );

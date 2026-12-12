@@ -1,30 +1,20 @@
-export default function BookPage() {
+import type { Metadata } from "next";
+import { PageIntro, TextLink } from "@/components/HotelUI";
+import StayForm from "@/components/StayForm";
+import { rooms } from "@/lib/hotel";
+
+export const metadata: Metadata = { title: "Plan a Stay" };
+
+export default async function BookPage({ searchParams }: { searchParams: Promise<{ room?: string | string[] }> }) {
+  const { room } = await searchParams;
+  const selected = rooms.find(({ name }) => name === room)?.name;
+
   return (
-    <main className="mx-auto max-w-4xl px-4 py-12">
-      <h1 className="text-3xl font-bold">Check availability</h1>
-      <p className="mt-3 text-zinc-600">
-        Select your dates and room type. If you use an external booking engine,
-        embed it here or redirect.
-      </p>
-
-      <div className="mt-8 grid gap-4 md:grid-cols-3">
-        <label className="block">
-          <span className="text-sm text-zinc-700">Check-in</span>
-          <input type="date" className="mt-1 w-full rounded border px-3 py-2" />
-        </label>
-        <label className="block">
-          <span className="text-sm text-zinc-700">Check-out</span>
-          <input type="date" className="mt-1 w-full rounded border px-3 py-2" />
-        </label>
-        <label className="block">
-          <span className="text-sm text-zinc-700">Guests</span>
-          <input type="number" min={1} defaultValue={2} className="mt-1 w-full rounded border px-3 py-2" />
-        </label>
-      </div>
-
-      <button className="mt-6 rounded-full bg-orange-600 px-6 py-3 font-semibold text-white hover:bg-orange-700">
-        Search rooms
-      </button>
-    </main>
+    <><PageIntro eyebrow="Reservations" title="Plan your stay." description="Share your dates and room preference. The hotel team can confirm availability and rates." />
+      <section className="wrap section form-grid">
+        <div><h2>When are you coming?</h2><p>Start with the dates you have in mind. If your plans are flexible or you’d rather speak with someone, contact the hotel directly.</p><TextLink href="/contact">Contact the hotel</TextLink></div>
+        <StayForm key={selected ?? ""} room={selected} />
+      </section>
+    </>
   );
 }

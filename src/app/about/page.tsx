@@ -1,96 +1,15 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import { ButtonLink, PageIntro, Photo } from "@/components/HotelUI";
+import { hotel } from "@/lib/hotel";
 
+export const metadata: Metadata = { title: "About & Location" };
 export default function AboutPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12">
-      {/* Page title */}
-      <header className="mb-8">
-        <div className="h-1 w-14 rounded bg-orange-600" />
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight md:text-4xl">
-          About StraightEdge Hotel &amp; Suites
-        </h1>
-        <p className="mt-3 max-w-3xl text-zinc-600">
-          We’re here to make great stays effortless. 
-          Located at Plot 101-105 Ondo-Ife Road, Oloruntele, Okeigbo
-        </p>
-      </header>
-
-      {/* Mission & Vision */}
-      <section className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-2xl bg-white p-6">
-          <h2 className="text-xl font-semibold">Our Mission</h2>
-          <p className="mt-3 text-zinc-700">
-            Our mission is to welcome the world to the magnificent landscape of Okeigbo with open arms.
-            We offer a haven of comfort and tranquility, 
-            combining five-star service with the welcoming spirit of our community to make every visitor feel like family.
-          </p>
-          {/* <ul className="mt-4 space-y-2 text-sm text-zinc-600">
-            <li>• Consistent comfort and cleanliness</li>
-            <li>• Frictionless check‑in and responsive support</li>
-            <li>• Neighborhood‑driven recommendations</li>
-          </ul> */}
-        </div>
-
-        <div className="rounded-2xl bg-white p-6">
-          <h2 className="text-xl font-semibold">Our Vision</h2>
-          <p className="mt-3 text-zinc-700">
-            To be the home away from home for travelers visiting Okeigbo by providing world-class service and hospitality that every guest of 
-            Okeigbo will be proud of.
-          </p>
-          <div className="mt-4 grid grid-cols-3 gap-2 text-center text-sm">
-            <div className="rounded-lg p-3">
-              <div className="text-2xl">🏙️</div>
-              <div className="mt-1 text-zinc-700">Great location</div>
-            </div>
-            <div className="rounded-lg p-3">
-              <div className="text-2xl">🛏️</div>
-              <div className="mt-1 text-zinc-700">Real rest</div>
-            </div>
-            <div className="rounded-lg p-3">
-              <div className="text-2xl">🤝</div>
-              <div className="mt-1 text-zinc-700">Caring service</div>
-            </div>
-          </div>
-        </div>
+    <><PageIntro eyebrow="Our story" title="Rooted in Okeigbo." description="StraightEdge was founded by an Okeigbo native who wanted visitors to feel at home in the town they grew up in." />
+      <section className="wrap section editorial">
+        <Photo src="/hero.jpg" alt="Hotel buildings around the StraightEdge courtyard" className="property-photo" />
+        <div><p className="eyebrow"><span /> Find us</p><h2>Come visit Okeigbo.</h2><p>Visiting family, attending an event, or exploring Ondo State? Ask the hotel team for help planning your arrival.</p><address>{hotel.address}, Ondo State, Nigeria</address><ButtonLink href="/contact">Get in touch</ButtonLink></div>
       </section>
-
-      {/* Founder
-      <section className="mt-10 grid gap-8 md:grid-cols-2">
-        <div className="overflow-hidden rounded-2xl">
-          <div className="relative aspect-[4/3] w-full">
-            <Image
-              src="/founder.jpg"
-              alt="Founder portrait"
-              fill
-              sizes="(min-width:1024px) 50vw, 100vw"
-              style={{ objectFit: "cover" }}
-              priority={false}
-            />
-          </div>
-        </div> */}
-
-        <div className="overflow-hidden rounded-2xl bg-white p-6">
-          <h2 className="text-xl font-semibold">Meet the Founder</h2>
-          <p className="mt-2 text-zinc-700">
-            StraightEdge was founded by an indigene of Okeigbo
-            who believes great hospitality is built on exceptional services and warm people. After a career that sent them across the world, they set out to craft a stay experience that caters to visitors of their community —
-            with details you feel, not notice.
-          </p>
-          {/* <dl className="mt-4 grid gap-2 text-sm text-zinc-600 sm:grid-cols-2">
-            <div>
-              <dt className="font-medium text-zinc-700">Background</dt>
-              <dd>Operations &amp; Investing, guest‑obsessed.</dd>
-            </div>
-            <div>
-              <dt className="font-medium text-zinc-700">Focus</dt>
-              <dd>Comfort, cleanliness, and responsive service.</dd>
-            </div>
-          </dl> */}
-          <div className="mt-5 inline-flex items-center gap-3 rounded-full px-4 py-2">
-            <span className="inline-block h-2 w-2 rounded-full bg-orange-600" />
-            <span className="text-sm text-zinc-700">“We need more of the world to see & feel the beauty of Okeigbo”</span>
-          </div>
-        </div>
-    </main>
+    </>
   );
 }

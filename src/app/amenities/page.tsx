@@ -1,79 +1,31 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import { Clock, Headphones, ParkingCircle, Wifi } from "lucide-react";
+import { ButtonLink, PageIntro, Photo } from "@/components/HotelUI";
+import { experiences } from "@/lib/hotel";
 
-type Amenity = {
-  title: string;
-  desc: string;
-  img: string; // path under /public
-};
-
-const AMENITIES: Amenity[] = [
-  {
-    title: "24/7 concierge & security",
-    desc: "Personal assistance day and night with on‑site security.",
-    img: "/amenities/concierge.jpg",
-  },
-  {
-    title: "Fitness center & indoor pool",
-    desc: "Cardio, free weights, and a heated pool to unwind.",
-    img: "/amenities/pool.jpg",
-  },
-  {
-    title: "High‑speed Wi‑Fi",
-    desc: "Reliable, fast internet throughout the property.",
-    img: "/amenities/wifi.jpg",
-  },
-  {
-    title: "Breakfast available",
-    desc: "Fresh coffee, pastries, and hot options every morning.",
-    img: "/amenities/breakfast.jpg",
-  },
-  {
-    title: "On‑site parking (limited)",
-    desc: "Convenient parking with limited spaces on a first‑come basis.",
-    img: "/amenities/parking.jpg",
-  },
-  {
-    title: "Late checkout options",
-    desc: "Stay a little longer when you need a slower morning.",
-    img: "/amenities/late-checkout.jpg",
-  },
+export const metadata: Metadata = { title: "Amenities" };
+const essentials = [
+  { title: "Wi-Fi", detail: "Ask the team about Wi-Fi access when you arrive.", icon: Wifi },
+  { title: "Guest assistance", detail: "Get in touch about arrival times or help during your stay.", icon: Headphones },
+  { title: "On-site parking", detail: "Spaces are limited. Ask about availability before you arrive.", icon: ParkingCircle },
+  { title: "Late checkout", detail: "Ask about a later departure. Availability may vary.", icon: Clock },
 ];
-
-function AmenityCard({ title, desc, img }: Amenity) {
-  return (
-    <div className="overflow-hidden rounded-2xl border bg-white">
-      <div className="relative aspect-[4/3] w-full">
-        <Image
-          src={img}
-          alt={title}
-          fill
-          sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw"
-          style={{ objectFit: "cover" }}
-          priority={false}
-        />
-      </div>
-      <div className="p-4">
-        <h3 className="text-base font-semibold">{title}</h3>
-        <p className="mt-1 text-sm text-zinc-600">{desc}</p>
-      </div>
-    </div>
-  );
-}
 
 export default function AmenitiesPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12">
-      <h1 className="text-3xl font-bold">Amenities</h1>
-
-      <p className="mt-3 text-zinc-600">
-        Explore our amenities designed for your comfort and convenience.
-      </p>
-
-      <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {AMENITIES.map((a) => (
-          <AmenityCard key={a.title} {...a} />
-        ))}
+    <><PageIntro eyebrow="During your stay" title="Hotel amenities" description="Find out what to ask about before you arrive, from breakfast and a swim to parking and late checkout." />
+      <div className="wrap section">
+        <div className="card-grid">
+          {experiences.map(({ title, description, tag, image, imageAlt }) => <article key={title} className="feature-card">
+            <Photo src={image} alt={imageAlt} illustration />
+            <div className="card-content"><p className="micro">{tag}</p><h2>{title}</h2><p>{description}</p></div>
+          </article>)}
+        </div>
+        <div className="essentials"><h2>Good to know</h2><div className="essential-grid">
+          {essentials.map(({ title, detail, icon: Icon }) => <article key={title}><Icon size={23} aria-hidden="true" /><div><h3>{title}</h3><p>{detail}</p></div></article>)}
+        </div></div>
+        <div className="callout"><p>Have a question about access or what’s included?</p><ButtonLink href="/contact">Ask the hotel</ButtonLink></div>
       </div>
-    </main>
+    </>
   );
 }
