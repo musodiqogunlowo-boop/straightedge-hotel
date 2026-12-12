@@ -37,7 +37,7 @@ export function Photo({ src, alt, className = "", illustration = false, priority
   return (
     <figure className={`photo ${className}`}>
       <Image src={src} alt={alt} fill sizes={sizes} priority={priority} />
-      {illustration && <figcaption>AI illustration · not a property photo</figcaption>}
+      {illustration && <figcaption>Illustration photo · not a property photo</figcaption>}
     </figure>
   );
 }
